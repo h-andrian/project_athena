@@ -1,0 +1,55 @@
+==========================================
+
+FILE .GITIGNORE STANDAR INDUSTRI MLOPS
+
+Tujuan: Memblokir file-file berat, kredensial, dan file sistem dari GitHub
+
+==========================================
+
+1. Mengabaikan Folder Data Skala Besar
+
+Kita menaruh tanda bintang (*) agar semua isi di dalam folder ini diabaikan,
+
+kecuali file .gitkeep (opsional) jika kita ingin mempertahankan struktur foldernya.
+
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+2. Mengabaikan Log Sistem & Output Eksekusi
+
+Log server (yang akan kita buat nanti) ukurannya bisa membengkak drastis.
+
+logs/*
+*.log
+
+3. Mengabaikan Virtual Environment Python
+
+Lingkungan virtual Python (tempat kita menginstal library seperti PyTorch/NumPy)
+
+sangat berat dan spesifik untuk sistem operasi host (Linux WSL Anda).
+
+Tidak boleh di-share ke orang lain.
+
+.venv/
+venv/
+env/
+
+4. Mengabaikan Cache Eksekusi Python
+
+Saat Python dijalankan, ia membuat file compile (bytecode) agar eksekusi berikutnya lebih cepat.
+
+File ini tidak relevan untuk disimpan di GitHub.
+
+pycache/
+*.py[cod]
+*$py.class
+
+5. Mengabaikan File Editor & Sistem Operasi
+
+File konfigurasi lokal VS Code atau file sampah OS (seperti .DS_Store di Mac)
+
+.vscode/
+.idea/
+.DS_Store
