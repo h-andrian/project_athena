@@ -1,0 +1,40 @@
+# ==========================================
+# FILE PYPROJECT.TOML
+# Tujuan: Konfigurasi modern untuk instalasi dan dependensi proyek Python
+# ==========================================
+
+# 1. BUILD SYSTEM
+# Bagian ini memberitahu sistem alat apa yang digunakan untuk membungkus kode kita.
+# Setuptools adalah standar industri yang paling stabil.
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+# 2. METADATA PROYEK
+# KTP dari proyek kita. Ini yang dibaca oleh sistem jika kode kita dideploy ke server.
+[project]
+name = "project_athena"
+version = "0.1.0"
+description = "Intelligent Query Router & Tensor Analytics Pipeline"
+readme = "README.md"
+requires-python = ">=3.9" # Kita wajibkan minimal Python 3.9 untuk efisiensi memori
+
+# 3. DEPENDENCIES (Daftar Belanja Pustaka Utama)
+# Di sinilah kita mendata library apa yang WAJIB ada agar sistem jalan.
+# Kita akan pakai NumPy dan PyTorch untuk pemrosesan tensor skala besar nanti.
+dependencies = [
+    "numpy>=1.24.0",    # Untuk operasi matematika vektor dasar
+    "torch>=2.0.0",     # Untuk operasi tensor yang dioptimalkan
+    "pytest>=7.0.0"     # Untuk testing otomatis (CI/CD)
+]
+
+# 4. KONFIGURASI PENCARIAN MODUL (Resolusi Error)
+# Memberitahu setuptools untuk HANYA mencari paket Python di dalam folder "src",
+# sehingga tidak bingung dengan folder "tests" atau file lainnya.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# 5. PENGATURAN ALAT TAMBAHAN (Opsional tapi direkomendasikan)
+# Mengatur perilaku PyTest saat dijalankan di folder tests/
+[tool.pytest.ini_options]
+testpaths = ["tests"]
