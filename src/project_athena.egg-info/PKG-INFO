@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: project_athena
+Version: 0.1.0
+Summary: Intelligent Query Router & Tensor Analytics Pipeline
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: torch>=2.0.0
+Requires-Dist: pytest>=7.0.0
